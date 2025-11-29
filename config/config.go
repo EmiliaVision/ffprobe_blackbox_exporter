@@ -73,6 +73,7 @@ type FFprobeProbe struct {
 	Transport       string `yaml:"transport,omitempty"`        // tcp or udp for RTSP
 	AnalyzeDuration string `yaml:"analyzeduration,omitempty"`  // microseconds
 	ProbeSize       string `yaml:"probesize,omitempty"`        // bytes
+	QualityAnalysis bool   `yaml:"quality_analysis,omitempty"` // Enable packet-level analysis for jitter/packet loss
 }
 
 // SafeConfig wraps Config with thread-safe access

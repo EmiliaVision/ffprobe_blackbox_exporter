@@ -102,6 +102,17 @@ func ProbeFFprobe(ctx context.Context, target string, module config.Module, rtsp
 	// Register success metrics
 	registerSuccessMetrics(registry, &ffprobeOutput, target, logger)
 
+	// Run quality analysis if enabled
+	if module.FFprobe.QualityAnalysis {
+		logger.Debug("Running quality analysis")
+		qualityMetrics, err := AnalyzeQuality(ctx, streamURL, module, ffprobePath, logger)
+		if err != nil {
+			logger.Warn("Quality analysis failed", "error", err)
+		} else {
+			RegisterQualityMetrics(registry, qualityMetrics)
+		}
+	}
+
 	return true
 }
 

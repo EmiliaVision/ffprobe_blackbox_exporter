@@ -32,6 +32,16 @@ modules:
       analyzeduration: "5000000"   # 5 seconds in microseconds
       probesize: "5000000"         # 5MB
 
+  # TCP with quality analysis (packet loss, jitter, bitrate, GOP)
+  rtsp_tcp_quality:
+    prober: ffprobe
+    timeout: 15s
+    ffprobe:
+      transport: tcp
+      analyzeduration: "5000000"
+      probesize: "5000000"
+      quality_analysis: true       # Enable packet-level analysis
+
   # UDP transport (lower latency, may have packet loss)
   rtsp_udp:
     prober: ffprobe
