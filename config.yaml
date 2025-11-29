@@ -1,0 +1,63 @@
+# FFprobe Blackbox Exporter Configuration
+
+# Server configuration
+server:
+  listen_address: ":9117"
+  read_timeout: 30s
+  write_timeout: 30s
+
+# Default settings for probes
+defaults:
+  timeout: 10s
+  ffprobe_path: "ffprobe"  # Uses PATH; for Docker use /usr/bin/ffprobe
+
+# RTSP URL construction
+# If enabled, target is treated as a path and URL is constructed as:
+# {scheme}://{user}:{password}@{host}:{port}/{target}
+# Credentials are loaded from environment: FFPROBE_RTSP_USER, FFPROBE_RTSP_PASSWORD
+rtsp:
+  enabled: true
+  scheme: "rtsp"
+  host: "localhost"
+  port: 8554
+
+# Probe modules
+modules:
+  # TCP transport (reliable, recommended)
+  rtsp_tcp:
+    prober: ffprobe
+    timeout: 10s
+    ffprobe:
+      transport: tcp
+      analyzeduration: "5000000"   # 5 seconds in microseconds
+      probesize: "5000000"         # 5MB
+
+  # UDP transport (lower latency, may have packet loss)
+  rtsp_udp:
+    prober: ffprobe
+    timeout: 10s
+    ffprobe:
+      transport: udp
+      analyzeduration: "5000000"
+      probesize: "5000000"
+
+  # Quick probe (faster, less accurate)
+  rtsp_quick:
+    prober: ffprobe
+    timeout: 5s
+    ffprobe:
+      transport: tcp
+      analyzeduration: "1000000"   # 1 second
+      probesize: "1000000"         # 1MB
+
+  # HLS probe
+  hls:
+    prober: ffprobe
+    timeout: 15s
+    ffprobe:
+      analyzeduration: "10000000"  # 10 seconds
+
+  # Generic (auto-detect protocol)
+  generic:
+    prober: ffprobe
+    timeout: 10s

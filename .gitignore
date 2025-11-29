@@ -1,0 +1,17 @@
+# Secrets (credentials)
+.secrets/
+
+# Binaries
+ffprobe_blackbox_exporter
+*.exe
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Reference code
+tmp/
+
+# Build artifacts
+dist/

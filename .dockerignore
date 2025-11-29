@@ -1,0 +1,27 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+*.md
+!README.md
+RFC/
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Binary artifacts
+ffprobe_blackbox_exporter
+*.exe
+
+# Test files
+*_test.go
+testdata/
+
+# Temporary
+tmp/
+.tmp/
+*.log
